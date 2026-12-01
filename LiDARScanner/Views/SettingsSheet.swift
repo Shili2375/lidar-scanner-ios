@@ -10,6 +10,7 @@ struct SettingsSheet: View {
                 Section(L("Language")) {
                     Picker(L("App Language"), selection: $language.selection) {
                         Text(L("System")).tag(AppLanguage.system)
+                        Text(verbatim: "简体中文").tag(AppLanguage.simplifiedChinese)
                         Text("Deutsch").tag(AppLanguage.german)
                         Text("English").tag(AppLanguage.english)
                     }

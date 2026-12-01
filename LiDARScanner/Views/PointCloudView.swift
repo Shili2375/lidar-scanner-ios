@@ -1307,7 +1307,7 @@ private struct GCPEditorSheet: View {
                                     Text(entry.code)
                                         .font(.subheadline.weight(.semibold).monospaced())
                                         .foregroundStyle(.primary)
-                                    Text("\(entry.name) · \(entry.region)")
+                                    Text("\(entry.displayName) · \(entry.displayRegion)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 } else {
@@ -1474,10 +1474,10 @@ private struct CRSPickerSheet: View {
                                                     .background(Color.secondary.opacity(0.18), in: Capsule())
                                                     .foregroundStyle(.secondary)
                                             }
-                                            Text(entry.name)
+                                            Text(entry.displayName)
                                                 .font(.subheadline)
                                                 .foregroundStyle(.primary)
-                                            Text(entry.region)
+                                            Text(entry.displayRegion)
                                                 .font(.caption)
                                                 .foregroundStyle(.secondary)
                                         }

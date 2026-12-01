@@ -46,6 +46,19 @@ struct CRSEntry: Identifiable, Equatable, Codable {
     let category: CRSCategory
     let unitKind: CRSUnitKind
 
+    // Localize the display only; keep registered CRS names and codes stable in exports.
+    var displayName: String { L(name) }
+    var displayRegion: String {
+        guard LanguageManager.isSimplifiedChinese, let epsgNumber else { return L(region) }
+        switch epsgNumber {
+        case 25828...25838: return L("Europe (Zone %lldN)", epsgNumber - 25800)
+        case 32601...32660: return L("Northern Hemisphere (Zone %lldN)", epsgNumber - 32600)
+        case 32701...32760: return L("Southern Hemisphere (Zone %lldS)", epsgNumber - 32700)
+        case 26910...26919: return L("North America (Zone %lldN)", epsgNumber - 26900)
+        default: return L(region)
+        }
+    }
+
     var ogcURN: String? {
         epsgNumber.map { "urn:ogc:def:crs:EPSG::\($0)" }
     }
@@ -245,7 +258,7 @@ enum CRSCatalog {
 
         let tokens = trimmed.split(whereSeparator: \.isWhitespace).map { String($0).lowercased() }
         var matches = allEntries.filter { entry in
-            let haystack = "\(entry.code) \(entry.name) \(entry.region) \(entry.category.title)".lowercased()
+            let haystack = "\(entry.code) \(entry.name) \(entry.region) \(entry.displayName) \(entry.displayRegion) \(entry.category.title)".lowercased()
             return tokens.allSatisfy { haystack.contains($0) }
         }
 

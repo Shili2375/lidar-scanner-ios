@@ -65,7 +65,7 @@ struct CreditsView: View {
             // Open Source Technologies
             Section(L("Open Source & Architecture")) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("MetalSplatter & SplatIO")
+                    Text(L("MetalSplatter & SplatIO"))
                         .font(.subheadline.weight(.medium))
                     Text(L("Metal-accelerated 3D Gaussian splat rendering by scier."))
                         .font(.caption)

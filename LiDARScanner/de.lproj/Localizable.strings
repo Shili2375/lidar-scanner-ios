@@ -278,7 +278,7 @@
 "Language" = "Sprache";
 "App Language" = "App-Sprache";
 "System" = "System";
-"Switches the app language immediately between German and English, or follows the device language." = "Schaltet die App-Sprache sofort zwischen Deutsch und Englisch um oder folgt der Gerätesprache.";
+"Switches the app language immediately between German and English, or follows the device language." = "Wechselt sofort zwischen vereinfachtem Chinesisch, Deutsch und Englisch oder folgt der Gerätesprache.";
 "Imported scan: %@" = "Scan importiert: %@";
 "The ZIP archive is invalid or damaged." = "Das ZIP-Archiv ist ungültig oder beschädigt.";
 "Encrypted ZIP archives are not supported." = "Verschlüsselte ZIP-Archive werden nicht unterstützt.";

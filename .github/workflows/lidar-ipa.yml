@@ -1,10 +1,14 @@
-name: LiDAR Scanner IPA
+name: LiDAR Scanner 简体中文 IPA
 
 on:
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/lidar-ipa.yml'
+      - 'LiDARScanner/**'
+      - 'project.yml'
+      - 'Tests/ScanTests/**'
+      - 'scripts/check-zh.py'
 
 permissions:
   contents: read
@@ -25,8 +29,22 @@ jobs:
           key: msplat-xcode16.4-${{ runner.os }}-${{ hashFiles('scripts/prepare-gaussians.sh', 'scripts/patch-engine.py') }}
       - name: Build pinned local Gaussian engine
         run: bash scripts/prepare-gaussians.sh
+      - name: Check Chinese localization tables
+        run: python3 scripts/check-zh.py
       - name: Generate Xcode project
         run: xcodegen generate
+      - name: Test localization and reports on iPhone Simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          simulator_id="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for k,v in d["devices"].items() if "iOS" in k for x in v if "iPhone" in x["name"]))')"
+          xcodebuild test -project LiDARScanner.xcodeproj -scheme LiDARScanner \
+            -destination "platform=iOS Simulator,id=$simulator_id" \
+            -derivedDataPath "$RUNNER_TEMP/LiDARScannerBuild" \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            -only-testing:ScanTests/ScanTests/testSimplifiedChineseLocalizationAndReport \
+            -only-testing:ScanTests/ScanTests/testEnglishAndGermanLocalizationsAreCompleteAndLoadable \
+            -only-testing:ScanTests/ScanTests/testReportPDFAndDOCXFormattingImagesAndLanguage
       - name: Build Release for iPhone
         run: >-
           xcodebuild -project LiDARScanner.xcodeproj -scheme LiDARScanner
@@ -40,15 +58,18 @@ jobs:
           app="$RUNNER_TEMP/LiDARScannerBuild/Build/Products/Release-iphoneos/LiDARScanner.app"
           test -f "$app/Info.plist"
           test -x "$app/LiDARScanner"
+          test -f "$app/zh-Hans.lproj/Localizable.strings"
+          test -f "$app/zh-Hans.lproj/InfoPlist.strings"
+          plutil -lint "$app/zh-Hans.lproj/Localizable.strings" "$app/zh-Hans.lproj/InfoPlist.strings"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
           file "$app/LiDARScanner" | grep -E 'Mach-O.*arm64'
           mkdir -p "$RUNNER_TEMP/lidar-ipa/Payload" "$GITHUB_WORKSPACE/artifacts"
           ditto "$app" "$RUNNER_TEMP/lidar-ipa/Payload/LiDARScanner.app"
-          (cd "$RUNNER_TEMP/lidar-ipa" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/artifacts/LiDARScanner-unsigned.ipa" Payload)
-          unzip -t "$GITHUB_WORKSPACE/artifacts/LiDARScanner-unsigned.ipa"
+          (cd "$RUNNER_TEMP/lidar-ipa" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/artifacts/LiDARScanner-zh-Hans-unsigned.ipa" Payload)
+          unzip -t "$GITHUB_WORKSPACE/artifacts/LiDARScanner-zh-Hans-unsigned.ipa"
       - uses: actions/upload-artifact@v4
         with:
-          name: LiDARScanner-unsigned-IPA
-          path: artifacts/LiDARScanner-unsigned.ipa
+          name: LiDARScanner-zh-Hans-unsigned-IPA
+          path: artifacts/LiDARScanner-zh-Hans-unsigned.ipa
           if-no-files-found: error
           compression-level: 0

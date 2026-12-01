@@ -85,6 +85,7 @@
 /* Begin PBXFileReference section */
 		00745DD212891C12D2C7D923 /* ExportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportSheet.swift; sourceTree = "<group>"; };
 		07FED1364E851B2D80DD0FB7 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		CD3BF6FBF0CABD82096044C6 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = zh-Hans.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		0AEEBC62781B6D37155F93AE /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
 		124E643EF1FFC58AF450E4AA /* AnnotationExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationExporter.swift; sourceTree = "<group>"; };
 		1A4AF829F41A0F6A3FF45A0F /* AnnotationSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationSheets.swift; sourceTree = "<group>"; };
@@ -120,6 +121,7 @@
 		83D58AE35D2E5E3DFD3CCB6A /* ScanUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanUITests.swift; sourceTree = "<group>"; };
 		8505CA84408215458BB7A544 /* default-iossimulator.metallib */ = {isa = PBXFileReference; lastKnownFileType = "archive.metal-library"; path = "default-iossimulator.metallib"; sourceTree = "<group>"; };
 		895473BE2125005D5AC157F9 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4A5A46108064BCDA77574937 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = zh-Hans.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8AFA42AE26A4DF0562ECBAD5 /* LiDARScannerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARScannerApp.swift; sourceTree = "<group>"; };
 		9240BAD84080EF7523A223AF /* GCPExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GCPExporter.swift; sourceTree = "<group>"; };
 		9FC4178D29ECDA5B4D22C44C /* GaussianCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GaussianCapture.swift; sourceTree = "<group>"; };
@@ -409,6 +411,7 @@
 				Base,
 				de,
 				en,
+				"zh-Hans",
 			);
 			mainGroup = DCD387A5B4C84DECCF1A5F9A;
 			minimizedProjectReferenceProxies = 1;
@@ -524,6 +527,7 @@
 			children = (
 				E82A095F022AEFDAAA906305 /* de */,
 				07FED1364E851B2D80DD0FB7 /* en */,
+				CD3BF6FBF0CABD82096044C6 /* zh-Hans */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -533,6 +537,7 @@
 			children = (
 				1F91C089D6A14A51E08AC502 /* de */,
 				895473BE2125005D5AC157F9 /* en */,
+				4A5A46108064BCDA77574937 /* zh-Hans */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";

@@ -314,7 +314,7 @@ struct ArchiveSheet: View {
         HStack(spacing: 6) {
             Text(L("Points: %@ · m · Z↑", scan.metadata.pointCount.formatted())).font(.subheadline)
             if let gcpCount = scan.metadata.groundControlPoints?.count, gcpCount > 0 {
-                Text("GCP \(gcpCount)")
+                Text(L("GCP %lld", gcpCount))
                     .font(.caption2.bold())
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .background(.orange.opacity(0.2), in: Capsule())

@@ -74,7 +74,7 @@ enum DocxReportWriter {
           <w:docDefaults>
             <w:rPrDefault>
               <w:rPr>
-                <w:rFonts w:ascii="Helvetica Neue" w:hAnsi="Helvetica Neue" w:cs="Helvetica Neue"/>
+                <w:rFonts w:ascii="Helvetica Neue" w:hAnsi="Helvetica Neue" w:eastAsia="Microsoft YaHei" w:cs="Helvetica Neue"/>
                 <w:color w:val="1F2933"/>
                 <w:sz w:val="20"/>
                 <w:szCs w:val="20"/>
@@ -153,7 +153,7 @@ enum DocxReportWriter {
 
         // Result preview figures
         if !mediaEntries.isEmpty {
-            body += headingXML(LanguageManager.isGerman ? "Visuelle Ergebnisse" : "Visual Results")
+            body += headingXML(ScanReport.text("Visual Results", "Visuelle Ergebnisse", "可视化结果"))
             for (idx, item) in mediaEntries.enumerated() {
                 body += imageParagraphXML(relID: item.relID, fig: item.fig, docPrID: idx + 1)
                 body += captionParagraphXML("\(item.fig.title) — \(item.fig.caption)")

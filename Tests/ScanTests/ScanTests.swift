@@ -467,6 +467,30 @@ final class ScanTests: XCTestCase {
         XCTAssertEqual(L10nPhrase("Imported scan: %@", ["Test"]).localized, "Imported scan: Test")
     }
 
+    func testSimplifiedChineseLocalizationAndReport() throws {
+        let manager = LanguageManager.shared
+        let previous = manager.selection
+        defer { manager.selection = previous }
+
+        manager.selection = .simplifiedChinese
+        XCTAssertTrue(Bundle.main.localizations.contains("zh-Hans"))
+        XCTAssertEqual(manager.locale.identifier, "zh-Hans")
+        XCTAssertTrue(LanguageManager.isSimplifiedChinese)
+        XCTAssertEqual(L("Settings"), "设置")
+        XCTAssertEqual(CRSCatalog.lookup("32650")?.displayRegion, "北半球（50N 带）")
+        XCTAssertTrue(CRSCatalog.search("北半球").contains { $0.code == "EPSG:32650" })
+        XCTAssertEqual(L("Export 3D Mesh"), "导出三维网格")
+        XCTAssertEqual(L("Unsupported ZIP compression method (%d).", 9), "不支持此 ZIP 压缩方式（9）。")
+        XCTAssertEqual(L10nPhrase("Imported scan: %@", ["门框"]).localized, "已导入扫描：门框")
+        XCTAssertEqual(ScanReport.text("Visual Results", "Visuelle Ergebnisse", "可视化结果"), "可视化结果")
+        XCTAssertEqual(LanguageManager.savedSessionNote("Capture paused; ARSession remained active."), "采集已暂停，AR 会话仍在运行。")
+        XCTAssertEqual(LanguageManager.savedSessionNote("User's custom note"), "User's custom note")
+
+        manager.selection = .english
+        XCTAssertFalse(LanguageManager.isSimplifiedChinese)
+        XCTAssertEqual(L("Settings"), "Settings")
+    }
+
     func testScanSettingsBackwardCompatibleDecoding() throws {
         let legacyJSON = #"{"voxelCentimeters":2,"maxDepth":3,"minConfidence":2,"pixelStep":4,"maxPoints":500000}"#
         let decoded = try JSONDecoder().decode(ScanSettings.self, from: Data(legacyJSON.utf8))
@@ -776,6 +800,15 @@ final class ScanTests: XCTestCase {
         let enDocXML = try String(contentsOf: enExtractedDir.appendingPathComponent("word/document.xml"), encoding: .utf8)
         XCTAssertTrue(enDocXML.contains("POINT CLOUD"))
         XCTAssertTrue(enDocXML.contains("Visual Results"))
+        LanguageManager.shared.selection = .simplifiedChinese
+        let zhURL = try ScanReport.pointCloud(scan, format: .docx)
+        defer { try? FileManager.default.removeItem(at: zhURL.deletingLastPathComponent()) }
+        let zhDir = dir.appendingPathComponent("docx_zh_unzipped", isDirectory: true)
+        try ZipArchive.extract(from: zhURL, to: zhDir)
+        let zhXML = try String(contentsOf: zhDir.appendingPathComponent("word/document.xml"), encoding: .utf8)
+        XCTAssertTrue(zhXML.contains("点云 · 处理报告"))
+        XCTAssertTrue(zhXML.contains("可视化结果"))
+        XCTAssertTrue(zhXML.contains("Schnitt 1 · Östliche Mauer"))
     }
 
     func testMeshPreviewParsingAndGeometryGeneration() throws {

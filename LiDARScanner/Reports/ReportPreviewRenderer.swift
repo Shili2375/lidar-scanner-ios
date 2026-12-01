@@ -124,14 +124,14 @@ enum ReportPreviewRenderer {
                 points: points,
                 gcps: gcps,
                 annotations: annotations,
-                title: loc("3D Perspective View", "3D-Perspektivansicht")
+                title: loc("3D Perspective View", "3D-Perspektivansicht", "三维透视图")
             ), let data3D = img3D.pngData() {
                 figures.append(ReportFigure(
                     id: "pc-3d",
-                    title: loc("3D Perspective Preview", "3D-Perspektivvorschau"),
+                    title: loc("3D Perspective Preview", "3D-Perspektivvorschau", "三维透视预览"),
                     caption: loc(
                         "Oblique 3D point-cloud preview showing sampled color points, ground control points, and annotations.",
-                        "Schräge 3D-Punktwolkenvorschau mit abgetasteten Farbpunkten, Passpunkten und Annotationen."
+                        "Schräge 3D-Punktwolkenvorschau mit abgetasteten Farbpunkten, Passpunkten und Annotationen.", "点云的斜视预览，显示抽样彩色点、地面控制点和标注。"
                     ),
                     pngData: data3D,
                     pixelWidth: Int(renderSize.width),
@@ -143,15 +143,15 @@ enum ReportPreviewRenderer {
                 points: points,
                 gcps: gcps,
                 annotations: annotations,
-                title: loc("Top-Down Plan View (Z↑)", "Grundrissansicht / Draufsicht (Z↑)"),
+                title: loc("Top-Down Plan View (Z↑)", "Grundrissansicht / Draufsicht (Z↑)", "俯视图（Z 轴向上）"),
                 verticalAxisLabel: "+Y"
             ), let dataPlan = imgPlan.pngData() {
                 figures.append(ReportFigure(
                     id: "pc-plan",
-                    title: loc("Planimetric Overview (Local XY)", "Grundrissübersicht (lokal XY)"),
+                    title: loc("Planimetric Overview (Local XY)", "Grundrissübersicht (lokal XY)", "平面概览（局部 XY）"),
                     caption: loc(
                         "Orthographic top-down projection in local metric coordinates (Z pointing up) with approximate scale bar.",
-                        "Orthografische Draufsicht in lokalen Meterkoordinaten (Z nach oben) mit Maßstabsleiste."
+                        "Orthografische Draufsicht in lokalen Meterkoordinaten (Z nach oben) mit Maßstabsleiste.", "以米为单位的局部坐标系正交俯视投影（Z 轴向上），带近似比例尺。"
                     ),
                     pngData: dataPlan,
                     pixelWidth: Int(renderSize.width),
@@ -187,14 +187,14 @@ enum ReportPreviewRenderer {
                 points: splatPoints,
                 gcps: [],
                 annotations: annotations,
-                title: loc("3D Gaussian Splat Preview", "3D-Gaussian-Splat-Vorschau")
+                title: loc("3D Gaussian Splat Preview", "3D-Gaussian-Splat-Vorschau", "三维高斯泼溅预览")
             ), let data3D = img3D.pngData() {
                 figures.append(ReportFigure(
                     id: "gs-3d",
-                    title: loc("3D Scene Preview", "3D-Szenenvorschau"),
+                    title: loc("3D Scene Preview", "3D-Szenenvorschau", "三维场景预览"),
                     caption: loc(
                         "Oblique 3D projection of reconstructed Gaussian centers with overlaid 3D annotations.",
-                        "Schräge 3D-Projektion der rekonstruierten Gaussian-Zentren mit überlagerten 3D-Annotationen."
+                        "Schräge 3D-Projektion der rekonstruierten Gaussian-Zentren mit überlagerten 3D-Annotationen.", "重建高斯点中心的三维斜视投影，叠加三维标注。"
                     ),
                     pngData: data3D,
                     pixelWidth: Int(renderSize.width),
@@ -206,15 +206,15 @@ enum ReportPreviewRenderer {
                 points: splatPoints,
                 gcps: [],
                 annotations: annotations,
-                title: loc("Top-Down Plan View (Y↑)", "Grundrissansicht / Draufsicht (Y↑)"),
+                title: loc("Top-Down Plan View (Y↑)", "Grundrissansicht / Draufsicht (Y↑)", "俯视图（Y 轴向上）"),
                 verticalAxisLabel: "-Z"
             ), let dataPlan = imgPlan.pngData() {
                 figures.append(ReportFigure(
                     id: "gs-plan",
-                    title: loc("Planimetric Overview (Local XZ)", "Grundrissübersicht (lokal XZ)"),
+                    title: loc("Planimetric Overview (Local XZ)", "Grundrissübersicht (lokal XZ)", "平面概览（局部 XZ）"),
                     caption: loc(
                         "Orthographic top-down projection in ARKit coordinates (Y pointing up) with approximate scale bar.",
-                        "Orthografische Draufsicht im ARKit-Koordinatensystem (Y nach oben) mit Maßstabsleiste."
+                        "Orthografische Draufsicht im ARKit-Koordinatensystem (Y nach oben) mit Maßstabsleiste.", "ARKit 坐标系正交俯视投影（Y 轴向上），带近似比例尺。"
                     ),
                     pngData: dataPlan,
                     pixelWidth: Int(renderSize.width),
@@ -228,10 +228,10 @@ enum ReportPreviewRenderer {
             let total = project.frames.count
             figures.append(ReportFigure(
                 id: "gs-frames",
-                title: loc("Sampled Capture Views", "Ausgewählte Aufnahmeperspektiven"),
+                title: loc("Sampled Capture Views", "Ausgewählte Aufnahmeperspektiven", "抽样采集视角"),
                 caption: loc(
                     "Representative RGB input frames selected from \(total) saved views.",
-                    "Repräsentative RGB-Eingabebilder aus insgesamt \(total) gespeicherten Ansichten."
+                    "Repräsentative RGB-Eingabebilder aus insgesamt \(total) gespeicherten Ansichten.", "从已保存的 \(total) 个视角中选择的代表性 RGB 输入帧。"
                 ),
                 pngData: keyframePNG,
                 pixelWidth: Int(keyframeSize.width),
@@ -291,7 +291,7 @@ enum ReportPreviewRenderer {
 
         let image = renderer.image { ctx in
             let cg = ctx.cgContext
-            drawCanvasChrome(in: cg, size: renderSize, title: loc("GNSS Location Map (WGS84)", "GNSS-Standortkarte (WGS84)"))
+            drawCanvasChrome(in: cg, size: renderSize, title: loc("GNSS Location Map (WGS84)", "GNSS-Standortkarte (WGS84)", "GNSS 位置地图（WGS84）"))
 
             let mapClip = UIBezierPath(roundedRect: mapRect, cornerRadius: 10)
             cg.saveGState()
@@ -377,7 +377,7 @@ enum ReportPreviewRenderer {
                 cg.strokePath()
                 cg.setLineDash(phase: 0, lengths: [])
 
-                let offlineLabel = loc("Offline Coordinate Diagram", "Offline-Koordinatenkarte") as NSString
+                let offlineLabel = loc("Offline Coordinate Diagram", "Offline-Koordinatenkarte", "离线坐标示意图") as NSString
                 let offlineFont = UIFont(name: "HelveticaNeue-Medium", size: 11) ?? UIFont.systemFont(ofSize: 11, weight: .medium)
                 let offlineSize = offlineLabel.size(withAttributes: [.font: offlineFont])
                 let badgeRect = CGRect(x: mapRect.minX + 12, y: mapRect.minY + 12, width: offlineSize.width + 16, height: offlineSize.height + 8)
@@ -520,15 +520,15 @@ enum ReportPreviewRenderer {
             var detailParts: [String] = []
             let hAccStr = String(format: "±%.1f m", locale: posix, location.horizontalAccuracy)
             if let vAcc = location.verticalAccuracy {
-                detailParts.append(loc("Accuracy", "Genauigkeit") + ": \(hAccStr) / " + String(format: "±%.1f m", locale: posix, vAcc))
+                detailParts.append(loc("Accuracy", "Genauigkeit", "精度") + ": \(hAccStr) / " + String(format: "±%.1f m", locale: posix, vAcc))
             } else {
-                detailParts.append(loc("Accuracy", "Genauigkeit") + ": \(hAccStr)")
+                detailParts.append(loc("Accuracy", "Genauigkeit", "精度") + ": \(hAccStr)")
             }
             if let alt = location.altitude {
-                detailParts.append(loc("Altitude", "Höhe") + ": " + String(format: "%.1f m", locale: posix, alt))
+                detailParts.append(loc("Altitude", "Höhe", "海拔") + ": " + String(format: "%.1f m", locale: posix, alt))
             }
             if let headingStr = location.cardinalHeadingString {
-                detailParts.append(loc("Heading", "Ausrichtung") + ": \(headingStr)")
+                detailParts.append(loc("Heading", "Ausrichtung", "航向") + ": \(headingStr)")
             }
 
             let metaFont = UIFont(name: "HelveticaNeue-Medium", size: 13) ?? UIFont.systemFont(ofSize: 13, weight: .medium)
@@ -545,11 +545,11 @@ enum ReportPreviewRenderer {
 
         guard let pngData = image.pngData() else { return nil }
         let modeHint = snapshot != nil
-            ? loc("Apple Maps basemap with horizontal accuracy circle and compass heading.", "Apple-Maps-Basiskarte mit horizontalem Genauigkeitskreis und Kompassausrichtung.")
-            : loc("Offline coordinate diagram with metric grid, horizontal accuracy circle, and compass heading.", "Offline-Koordinatendiagramm mit Meterraster, horizontalem Genauigkeitskreis und Kompassausrichtung.")
+            ? loc("Apple Maps basemap with horizontal accuracy circle and compass heading.", "Apple-Maps-Basiskarte mit horizontalem Genauigkeitskreis und Kompassausrichtung.", "Apple 地图底图，显示水平精度范围和指南针航向。")
+            : loc("Offline coordinate diagram with metric grid, horizontal accuracy circle, and compass heading.", "Offline-Koordinatendiagramm mit Meterraster, horizontalem Genauigkeitskreis und Kompassausrichtung.", "离线坐标示意图，显示米制网格、水平精度范围和指南针航向。")
         return ReportFigure(
             id: "gnss-map",
-            title: loc("GNSS Location & Orientation (WGS84)", "GNSS-Position & Ausrichtung (WGS84)"),
+            title: loc("GNSS Location & Orientation (WGS84)", "GNSS-Position & Ausrichtung (WGS84)", "GNSS 位置与方向（WGS84）"),
             caption: modeHint,
             pngData: pngData,
             pixelWidth: Int(renderSize.width),
@@ -803,7 +803,7 @@ enum ReportPreviewRenderer {
             drawCanvasChrome(
                 in: cg,
                 size: keyframeSize,
-                title: loc("Captured Input Keyframes", "Erfasste Eingabe-Ansichten")
+                title: loc("Captured Input Keyframes", "Erfasste Eingabe-Ansichten", "已采集的输入关键帧")
             )
 
             let pad: CGFloat = 22
@@ -839,7 +839,7 @@ enum ReportPreviewRenderer {
                 cg.setLineWidth(1)
                 clip.stroke()
 
-                let badgeText = loc("View #%d", "Ansicht #%d", item.index) as NSString
+                let badgeText = loc("View #%d", "Ansicht #%d", "视角 %d", item.index) as NSString
                 let attrs: [NSAttributedString.Key: Any] = [
                     .font: UIFont(name: "HelveticaNeue-Bold", size: 12) ?? UIFont.systemFont(ofSize: 12, weight: .bold),
                     .foregroundColor: UIColor.white
@@ -1188,8 +1188,8 @@ enum ReportPreviewRenderer {
         }
     }
 
-    private static func loc(_ en: String, _ de: String, _ arg: Int? = nil) -> String {
-        let template = LanguageManager.isGerman ? de : en
+    private static func loc(_ en: String, _ de: String, _ zh: String, _ arg: Int? = nil) -> String {
+        let template = LanguageManager.isSimplifiedChinese ? zh : (LanguageManager.isGerman ? de : en)
         if let arg {
             return String(format: template, arg)
         }

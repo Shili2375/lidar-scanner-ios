@@ -5,6 +5,7 @@ import SwiftUI
 
 enum AppLanguage: String, CaseIterable, Identifiable {
     case system
+    case simplifiedChinese = "zh-Hans"
     case german = "de"
     case english = "en"
 
@@ -43,7 +44,7 @@ final class LanguageManager: ObservableObject {
     private static let lock = NSLock()
     private static var _activeSelection: AppLanguage = {
         let saved = UserDefaults.standard.string(forKey: storageKey)
-        return saved.flatMap(AppLanguage.init(rawValue:)) ?? .system
+        return saved.flatMap(AppLanguage.init(rawValue:)) ?? .simplifiedChinese
     }()
     private static let installLanguageBundle: Void = {
         object_setClass(Bundle.main, LanguageBundle.self)
@@ -67,7 +68,7 @@ final class LanguageManager: ObservableObject {
     private init() {
         _ = Self.installLanguageBundle
         let saved = UserDefaults.standard.string(forKey: Self.storageKey)
-        let initial = saved.flatMap(AppLanguage.init(rawValue:)) ?? .system
+        let initial = saved.flatMap(AppLanguage.init(rawValue:)) ?? .simplifiedChinese
         Self.lock.withLock {
             Self._activeSelection = initial
         }
@@ -84,6 +85,8 @@ final class LanguageManager: ObservableObject {
             return .autoupdatingCurrent
         case .german:
             return Locale(identifier: "de")
+        case .simplifiedChinese:
+            return Locale(identifier: "zh-Hans")
         case .english:
             return Locale(identifier: "en")
         }
@@ -95,6 +98,8 @@ final class LanguageManager: ObservableObject {
             return .autoupdatingCurrent
         case .german:
             return Locale(identifier: "de")
+        case .simplifiedChinese:
+            return Locale(identifier: "zh-Hans")
         case .english:
             return Locale(identifier: "en")
         }
@@ -104,11 +109,36 @@ final class LanguageManager: ObservableObject {
         switch activeSelection {
         case .german:
             return true
-        case .english:
+        case .english, .simplifiedChinese:
             return false
         case .system:
             return Bundle.main.preferredLocalizations.first?.hasPrefix("de") == true
         }
+    }
+
+    static var isSimplifiedChinese: Bool {
+        switch activeSelection {
+        case .simplifiedChinese:
+            return true
+        case .english, .german:
+            return false
+        case .system:
+            return Bundle.main.preferredLocalizations.first == "zh-Hans"
+        }
+    }
+
+    static func savedSessionNote(_ note: String) -> String {
+        guard isSimplifiedChinese else { return note }
+        let closed = "Capture session closed; not resumable. "
+        let stopped = "Kamera beendet: "
+        if note.hasPrefix(closed) {
+            let reason = String(note.dropFirst(closed.count))
+            if reason.hasPrefix(stopped) {
+                return string(closed) + format("Camera stopped: %@", String(reason.dropFirst(stopped.count)))
+            }
+            return string(closed) + string(reason)
+        }
+        return string(note)
     }
 
     static var overrideBundle: Bundle? {
@@ -120,6 +150,8 @@ final class LanguageManager: ObservableObject {
             code = "de"
         case .english:
             code = "en"
+        case .simplifiedChinese:
+            code = "zh-Hans"
         }
         guard let path = Bundle.main.path(forResource: code, ofType: "lproj") else {
             return nil

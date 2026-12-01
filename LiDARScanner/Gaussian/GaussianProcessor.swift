@@ -54,7 +54,7 @@ enum GaussianProcessor {
         setenv("MSPLAT_IMAGE_CACHE_MB", "\(profile.imageCacheMB)", 1)
         var message = [CChar](repeating: 0, count: 2048)
         guard let engine = gs_open(store.directory.path, shader, configuration(profile), &message, message.count) else {
-            throw GaussianError.message(String(cString: message))
+            throw GaussianError.message(L(String(cString: message)))
         }
         defer { gs_close(engine) }
         let start = Date()
@@ -115,7 +115,7 @@ enum GaussianProcessor {
     }
 
     private static func check(_ result: Int32, _ error: [CChar]) throws {
-        guard result != 0 else { throw GaussianError.message(String(cString: error)) }
+        guard result != 0 else { throw GaussianError.message(L(String(cString: error))) }
     }
     private static func resourcePauseReason() -> String? {
         if ProcessInfo.processInfo.thermalState == .critical { return "thermal_critical" }
