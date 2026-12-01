@@ -1,0 +1,54 @@
+name: LiDAR Scanner IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lidar-ipa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '16.4'
+      - name: Install XcodeGen
+        run: brew install xcodegen cmake
+      - uses: actions/cache@v4
+        with:
+          path: Dependencies/msplat
+          key: msplat-xcode16.4-${{ runner.os }}-${{ hashFiles('scripts/prepare-gaussians.sh', 'scripts/patch-engine.py') }}
+      - name: Build pinned local Gaussian engine
+        run: bash scripts/prepare-gaussians.sh
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build Release for iPhone
+        run: >-
+          xcodebuild -project LiDARScanner.xcodeproj -scheme LiDARScanner
+          -configuration Release -sdk iphoneos -destination 'generic/platform=iOS'
+          -derivedDataPath ${{ runner.temp }}/LiDARScannerBuild
+          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Verify and package unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/LiDARScannerBuild/Build/Products/Release-iphoneos/LiDARScanner.app"
+          test -f "$app/Info.plist"
+          test -x "$app/LiDARScanner"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
+          file "$app/LiDARScanner" | grep -E 'Mach-O.*arm64'
+          mkdir -p "$RUNNER_TEMP/lidar-ipa/Payload" "$GITHUB_WORKSPACE/artifacts"
+          ditto "$app" "$RUNNER_TEMP/lidar-ipa/Payload/LiDARScanner.app"
+          (cd "$RUNNER_TEMP/lidar-ipa" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/artifacts/LiDARScanner-unsigned.ipa" Payload)
+          unzip -t "$GITHUB_WORKSPACE/artifacts/LiDARScanner-unsigned.ipa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiDARScanner-unsigned-IPA
+          path: artifacts/LiDARScanner-unsigned.ipa
+          if-no-files-found: error
+          compression-level: 0
