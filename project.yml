@@ -1,6 +1,6 @@
 name: LiDARScanner
 options:
-  developmentLanguage: en
+  developmentLanguage: zh-Hans
   bundleIdPrefix: at.lidarscanner
   deploymentTarget:
     iOS: "18.0"

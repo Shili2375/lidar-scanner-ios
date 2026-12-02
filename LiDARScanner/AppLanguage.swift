@@ -1,6 +1,5 @@
 import Combine
 import Foundation
-import ObjectiveC.runtime
 import SwiftUI
 
 enum AppLanguage: String, CaseIterable, Identifiable {
@@ -29,25 +28,23 @@ struct L10nPhrase: Equatable {
     }
 }
 
-private final class LanguageBundle: Bundle, @unchecked Sendable {
-    override func localizedString(forKey key: String, value: String?, table tableName: String?) -> String {
-        if let bundle = LanguageManager.overrideBundle {
-            return bundle.localizedString(forKey: key, value: value, table: tableName)
-        }
-        return super.localizedString(forKey: key, value: value, table: tableName)
-    }
-}
-
 final class LanguageManager: ObservableObject {
     static let shared = LanguageManager()
-    private static let storageKey = "appLanguage"
+    // Start upgrades from the Chinese default, even if an older install followed the system.
+    private static let storageKey = "scannerInterfaceLanguage"
+    private static let localizationBundles: [AppLanguage: Bundle] = {
+        guard let resources = Bundle.main.resourceURL else { return [:] }
+        return Dictionary(uniqueKeysWithValues: AppLanguage.allCases.compactMap { language in
+            guard language != .system,
+                  let bundle = Bundle(url: resources.appendingPathComponent(language.rawValue + ".lproj", isDirectory: true))
+            else { return nil }
+            return (language, bundle)
+        })
+    }()
     private static let lock = NSLock()
     private static var _activeSelection: AppLanguage = {
         let saved = UserDefaults.standard.string(forKey: storageKey)
         return saved.flatMap(AppLanguage.init(rawValue:)) ?? .simplifiedChinese
-    }()
-    private static let installLanguageBundle: Void = {
-        object_setClass(Bundle.main, LanguageBundle.self)
     }()
 
     @Published var selection: AppLanguage {
@@ -57,16 +54,10 @@ final class LanguageManager: ObservableObject {
                 Self._activeSelection = selection
             }
             UserDefaults.standard.set(selection.rawValue, forKey: Self.storageKey)
-            if selection == .system {
-                UserDefaults.standard.removeObject(forKey: "AppleLanguages")
-            } else {
-                UserDefaults.standard.set([selection.rawValue], forKey: "AppleLanguages")
-            }
         }
     }
 
     private init() {
-        _ = Self.installLanguageBundle
         let saved = UserDefaults.standard.string(forKey: Self.storageKey)
         let initial = saved.flatMap(AppLanguage.init(rawValue:)) ?? .simplifiedChinese
         Self.lock.withLock {
@@ -141,26 +132,8 @@ final class LanguageManager: ObservableObject {
         return string(note)
     }
 
-    static var overrideBundle: Bundle? {
-        let code: String
-        switch activeSelection {
-        case .system:
-            return nil
-        case .german:
-            code = "de"
-        case .english:
-            code = "en"
-        case .simplifiedChinese:
-            code = "zh-Hans"
-        }
-        guard let path = Bundle.main.path(forResource: code, ofType: "lproj") else {
-            return nil
-        }
-        return Bundle(path: path)
-    }
-
     static var currentBundle: Bundle {
-        overrideBundle ?? .main
+        localizationBundles[activeSelection] ?? .main
     }
 
     static func string(_ key: String) -> String {

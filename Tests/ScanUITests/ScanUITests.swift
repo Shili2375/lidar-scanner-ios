@@ -1,10 +1,36 @@
 import XCTest
 
 final class ScanUITests: XCTestCase {
+    func testSimplifiedChineseLaunchesOnEnglishDevice() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        // Simulate upgrading a previous installation that followed an English device.
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-appLanguage", "system"]
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["LiDAR · 场景转点云"].waitForExistence(timeout: 10))
+        let settings = app.buttons["扫描设置"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.segmentedControls.buttons["简体中文"].isSelected)
+
+        app.segmentedControls.buttons["English"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        app.segmentedControls.buttons["简体中文"].tap()
+        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        app.buttons["完成"].tap()
+
+        let gaussian = app.segmentedControls.buttons["高斯泼溅"]
+        XCTAssertTrue(gaussian.waitForExistence(timeout: 5))
+        gaussian.tap()
+        XCTAssertTrue(app.staticTexts["采集 · 生成 · 分享"].waitForExistence(timeout: 5))
+    }
+
     func testModeSwitchingAndGaussianArchive() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-appLanguage", "system"]
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-scannerInterfaceLanguage", "system"]
         app.launch()
         let gaussian = app.segmentedControls.buttons["Gaussian Splatting"]
         XCTAssertTrue(gaussian.waitForExistence(timeout: 10))
@@ -24,7 +50,7 @@ final class ScanUITests: XCTestCase {
     func testGermanLocalizationSettingsAndCredits() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-appLanguage", "system"]
+        app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE", "-scannerInterfaceLanguage", "system"]
         app.launch()
 
         let gaussian = app.segmentedControls.buttons["Gaussian Splatting"]
@@ -58,7 +84,7 @@ final class ScanUITests: XCTestCase {
     func testLiveLanguageSwitchingInSettings() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-appLanguage", "system"]
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-scannerInterfaceLanguage", "system"]
         app.launch()
 
         let settingsButton = app.buttons["Scan Settings"]

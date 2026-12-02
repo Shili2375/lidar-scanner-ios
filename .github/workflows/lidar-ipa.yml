@@ -8,6 +8,7 @@ on:
       - 'LiDARScanner/**'
       - 'project.yml'
       - 'Tests/ScanTests/**'
+      - 'Tests/ScanUITests/**'
       - 'scripts/check-zh.py'
 
 permissions:
@@ -44,7 +45,8 @@ jobs:
             -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
             -only-testing:ScanTests/ScanTests/testSimplifiedChineseLocalizationAndReport \
             -only-testing:ScanTests/ScanTests/testEnglishAndGermanLocalizationsAreCompleteAndLoadable \
-            -only-testing:ScanTests/ScanTests/testReportPDFAndDOCXFormattingImagesAndLanguage
+            -only-testing:ScanTests/ScanTests/testReportPDFAndDOCXFormattingImagesAndLanguage \
+            -only-testing:ScanUITests/ScanUITests/testSimplifiedChineseLaunchesOnEnglishDevice
       - name: Build Release for iPhone
         run: >-
           xcodebuild -project LiDARScanner.xcodeproj -scheme LiDARScanner

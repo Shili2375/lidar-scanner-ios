@@ -1,4 +1,4 @@
-"CFBundleDisplayName" = "LiDAR Scanner";
+"CFBundleDisplayName" = "LiDAR 扫描仪";
 "CFBundleName" = "LiDAR Scanner App for iPhone and iPad";
 "NSCameraUsageDescription" = "Die LiDAR Scanner App benötigt die Kamera und den LiDAR-Sensor, um Punktwolken und 3D-Szenen aufzunehmen.";
 "NSLocationWhenInUseUsageDescription" = "Die LiDAR Scanner App erfasst optionale GNSS-Koordinaten zur Georeferenzierung von Scans für die Dokumentation.";
