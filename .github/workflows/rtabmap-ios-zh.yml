@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Shili2375/rtabmap
-          ref: '9a3978b69dbba084f3722319f0342c627fd1af05'
+          ref: 'f30e3f8d593f9fa3b9320913187cfa659fcb9f0e'
           persist-credentials: false
 
       - name: Select Xcode ${{ env.XCODE_VERSION }}
@@ -94,6 +94,7 @@ jobs:
           app="$PWD/build/Build/Products/Release-iphoneos/RTABMapApp.app"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = "com.introlab.rtabmap.zh"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDevelopmentRegion' "$app/Info.plist")" = "zh-Hans"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Info.plist")" = "2"
           plutil -lint "$app/zh-Hans.lproj/InfoPlist.strings" "$app/zh-Hans.lproj/Main.strings" "$app/Settings.bundle/zh-Hans.lproj/Root.strings"
           RTABMAP_APP_PATH="$app" xcrun swift - <<'SWIFT'
           import Foundation
@@ -118,13 +119,13 @@ jobs:
           rm -rf Payload && mkdir Payload
           cp -R "$APP_DIR/RTABMapApp.app" Payload/
           # Unsigned .ipa: not installable as-is, but ready for later (re)signing.
-          zip -q -r RTAB-Map-zh-Hans-unsigned.ipa Payload
+          zip -q -r RTAB-Map-zh-Hans-Build2-unsigned.ipa Payload
 
       - name: Upload app artifact
         uses: actions/upload-artifact@v4
         with:
           name: RTAB-Map-zh-Hans-unsigned
-          path: RTAB-Map-zh-Hans-unsigned.ipa
+          path: RTAB-Map-zh-Hans-Build2-unsigned.ipa
           compression-level: 0
           if-no-files-found: error
           retention-days: 90
