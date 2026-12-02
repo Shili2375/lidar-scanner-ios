@@ -1,4 +1,4 @@
-"CFBundleDisplayName" = "LiDAR 扫描仪";
+"CFBundleDisplayName" = "雷达扫描·简中版";
 "CFBundleName" = "LiDAR 扫描仪";
 "NSCameraUsageDescription" = "LiDAR 扫描仪需要使用摄像头和 LiDAR 传感器来采集点云和三维场景。";
 "NSLocationWhenInUseUsageDescription" = "LiDAR 扫描仪可在你允许时记录 GNSS 坐标，用于为扫描标记地理位置。";

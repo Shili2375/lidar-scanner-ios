@@ -8,7 +8,10 @@ final class ScanUITests: XCTestCase {
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-appLanguage", "system"]
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["LiDAR · 场景转点云"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["雷达扫描·简中版"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["LiDAR · 场景转点云"].exists)
+        XCTAssertTrue(app.buttons["开始扫描"].exists)
+        XCTAssertFalse(app.buttons["Start Scan"].exists)
         let settings = app.buttons["扫描设置"]
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
         settings.tap()

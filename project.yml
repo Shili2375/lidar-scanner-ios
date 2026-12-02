@@ -48,7 +48,7 @@ targets:
         ENABLE_PREVIEWS: YES
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: LiDARScanner/Info.plist
-        PRODUCT_BUNDLE_IDENTIFIER: at.lidarscanner.scanner
+        PRODUCT_BUNDLE_IDENTIFIER: at.lidarscanner.scanner.zh
         PRODUCT_NAME: LiDARScanner
         SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
         SUPPORTS_MACCATALYST: NO

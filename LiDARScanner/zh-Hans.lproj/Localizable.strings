@@ -56,7 +56,7 @@
 "LiDAR Sensor Required" = "需要 LiDAR 传感器";
 "LiDAR required" = "需要 LiDAR";
 "LiDAR · Scene to Point Cloud" = "LiDAR · 场景转点云";
-"LiDAR Scanner" = "LiDAR 扫描仪";
+"LiDAR Scanner" = "雷达扫描·简中版";
 "LiDAR Scanner App for iPhone and iPad" = "适用于 iPhone 和 iPad 的 LiDAR 扫描仪";
 "LiDAR-Scanner" = "LiDAR 扫描仪";
 "Local · Meters · Z Up" = "局部坐标 · 单位为米 · Z 轴向上";
@@ -80,7 +80,7 @@
 "POINTS" = "点数";
 "Pause" = "暂停";
 "Paused. Camera tracking remains active." = "已暂停，摄像头仍在追踪。";
-"Pausing automatically saves the scan on this device. You can find it in Files under “On My iPhone” or “On My iPad” → “LiDAR Scanner” → “Scans” and in the app’s scan archive." = "暂停时会自动将扫描保存到本设备。可在应用的扫描归档中查看，也可在“文件”应用的“我的 iPhone”或“我的 iPad”中找到扫描仪文件夹下的 Scans 目录。";
+"Pausing automatically saves the scan on this device. You can find it in Files under “On My iPhone” or “On My iPad” → “LiDAR Scanner” → “Scans” and in the app’s scan archive." = "暂停时会自动将扫描保存到本设备。可在应用的扫描归档中查看，也可在“文件”应用的“我的 iPhone”或“我的 iPad”中找到“雷达扫描·简中版”文件夹下的 Scans 目录。";
 "Please allow camera access in the device settings." = "请在设备设置中允许使用摄像头。";
 "Please move more slowly" = "请放慢移动速度";
 "Point Cloud" = "点云";

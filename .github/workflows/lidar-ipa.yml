@@ -39,10 +39,10 @@ jobs:
         run: |
           set -euo pipefail
           simulator_id="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for k,v in d["devices"].items() if "iOS" in k for x in v if "iPhone" in x["name"]))')"
-          xcodebuild test -project LiDARScanner.xcodeproj -scheme LiDARScanner \
+          xcodebuild test -project LiDARScanner.xcodeproj -scheme LiDARScanner -configuration Release \
             -destination "platform=iOS Simulator,id=$simulator_id" \
             -derivedDataPath "$RUNNER_TEMP/LiDARScannerBuild" \
-            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO ENABLE_TESTABILITY=YES \
             -only-testing:ScanTests/ScanTests/testSimplifiedChineseLocalizationAndReport \
             -only-testing:ScanTests/ScanTests/testEnglishAndGermanLocalizationsAreCompleteAndLoadable \
             -only-testing:ScanTests/ScanTests/testReportPDFAndDOCXFormattingImagesAndLanguage \
@@ -63,15 +63,17 @@ jobs:
           test -f "$app/zh-Hans.lproj/Localizable.strings"
           test -f "$app/zh-Hans.lproj/InfoPlist.strings"
           plutil -lint "$app/zh-Hans.lproj/Localizable.strings" "$app/zh-Hans.lproj/InfoPlist.strings"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = 'at.lidarscanner.scanner.zh'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$app/Info.plist")" = '雷达扫描·简中版'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDevelopmentRegion' "$app/Info.plist")" = 'zh-Hans'
           file "$app/LiDARScanner" | grep -E 'Mach-O.*arm64'
           mkdir -p "$RUNNER_TEMP/lidar-ipa/Payload" "$GITHUB_WORKSPACE/artifacts"
           ditto "$app" "$RUNNER_TEMP/lidar-ipa/Payload/LiDARScanner.app"
-          (cd "$RUNNER_TEMP/lidar-ipa" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/artifacts/LiDARScanner-zh-Hans-unsigned.ipa" Payload)
-          unzip -t "$GITHUB_WORKSPACE/artifacts/LiDARScanner-zh-Hans-unsigned.ipa"
+          (cd "$RUNNER_TEMP/lidar-ipa" && /usr/bin/zip -qry "$GITHUB_WORKSPACE/artifacts/LiDARScanner-zh-Hans-Build8-unsigned.ipa" Payload)
+          unzip -t "$GITHUB_WORKSPACE/artifacts/LiDARScanner-zh-Hans-Build8-unsigned.ipa"
       - uses: actions/upload-artifact@v4
         with:
           name: LiDARScanner-zh-Hans-unsigned-IPA
-          path: artifacts/LiDARScanner-zh-Hans-unsigned.ipa
+          path: artifacts/LiDARScanner-zh-Hans-Build8-unsigned.ipa
           if-no-files-found: error
           compression-level: 0
